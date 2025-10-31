@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Detecta IA — Proyecto contra Fake News</title>
+  <meta name="description" content="Guía interactiva para identificar contenido generado por IA en Instagram y TikTok.">
+  <style>
+    :root{
+      --bg:#0f1724; --card:#0b1220; --accent:#6ee7b7; --muted:#94a3b8; --glass:rgba(255,255,255,0.04);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter,Segoe UI,system-ui,Roboto,'Helvetica Neue',Arial;
+      background:linear-gradient(180deg,#071024 0%, #0b1724 100%);
+      color:#e6eef8;line-height:1.45;
+    }
+    .container{max-width:1100px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:18px}
+    .logo{width:56px;height:56px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#60a5fa);display:flex;align-items:center;justify-content:center;font-weight:700;color:#062;box-shadow:0 6px 18px rgba(0,0,0,0.5)}
+    h1{margin:0;font-size:1.6rem}
+    p.lead{margin:6px 0 18px;color:var(--muted)}
+
+    nav{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+    .btn{
+      background:var(--glass);padding:10px 14px;border-radius:10px;color:var(--accent);
+      text-decoration:none;border:1px solid rgba(255,255,255,0.04);font-weight:600;
+      transition:transform .25s ease, background .25s ease; cursor:pointer;
+    }
+    .btn:hover{transform:translateY(-2px);background:rgba(255,255,255,0.08);}
+
+    main{display:grid;grid-template-columns:1fr 360px;gap:22px;margin-top:20px}
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:14px;padding:16px;border:1px solid rgba(255,255,255,0.03);
+      transition:transform .28s ease, box-shadow .28s ease;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,.45);}
+
+    .hero{padding:22px;border-radius:12px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    h2{margin:6px 0 12px}
+    ul{padding-left:18px;color:var(--muted)}
+
+    .tip{display:flex;gap:12px;align-items:flex-start;padding:10px;border-radius:10px;background:rgba(255,255,255,0.01);margin-bottom:10px}
+    .tip strong{color:var(--accent)}
+
+    .quiz-q{margin-bottom:12px}
+    .choices button{
+      display:block;width:100%;text-align:left;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);
+      background:transparent;color:inherit;margin-bottom:8px;transition:transform .18s ease, background .18s ease; cursor:pointer;
+    }
+    .choices button:hover{transform:translateY(-2px);background:rgba(255,255,255,0.06);}
+
+    .small{font-size:0.85rem;color:var(--muted)}
+
+    aside .smallcard{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);margin-bottom:12px}
+
+    footer{margin-top:22px;color:var(--muted);font-size:0.9rem;text-align:center}
+
+    @media (max-width:980px){main{grid-template-columns:1fr}aside{order:2} }
+
+    .correct{border:1px solid rgba(46,204,113,0.6);background:rgba(46,204,113,0.12);}
+    .wrong{border:1px solid rgba(239,68,68,0.6);background:rgba(239,68,68,0.12);}
+
+    @keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);} }
+    #quiz-container > .card{animation:fadeIn .36s ease;}
+
+    /* responsive video */
+    video{max-height:480px;height:auto;width:100%;border-radius:8px;background:#000}
+    /* result-item transition */
+    .result-item{opacity:1;transform:translateY(0);transition:all .35s ease}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">IA</div>
+      <div>
+        <h1>Detecta IA — Guía y herramienta educativa</h1>
+        <p class="lead">Página creada para aprender a identificar noticias e imágenes generadas por IA.</p>
+      </div>
+    </header>
+
+    <nav>
+      <button class="btn" onclick="document.getElementById('tips').scrollIntoView({behavior:'smooth'})">Tips rápidos</button>
+      <button class="btn" onclick="document.getElementById('guia').scrollIntoView({behavior:'smooth'})">Guía paso a paso</button>
+      <button class="btn" onclick="document.getElementById('quiz').scrollIntoView({behavior:'smooth'})">Prueba interactiva</button>
+      <button class="btn" onclick="document.getElementById('recursos').scrollIntoView({behavior:'smooth'})">Recursos</button>
+    </nav>
+
+    <main>
+      <section>
+        <div class="card hero">
+          <h2>¿Por qué esta web?</h2>
+          <p>La IA puede generar contenido muy realista, dificultando distinguir lo auténtico de lo manipulado. El promedio de aciertos en nuestro experimento fue del <strong>58.3%</strong>, mostrando la necesidad de desarrollar habilidades críticas para analizar contenido digital. El fin de crear una pagina web sobre como identificar el contenido generado por inteligencia artificial es facilitar un espacio centralizado y accesible, de forma confiable, donde si alguien quiere saber cómo distinguir entre contenido verídico real y contenido manipulado o fabricado por IA, tenga la posibilidad de hacerlo, en especial en redes sociales como Instagram o TikTok. La web podría ofrecer la oportunidad para educar y tomar conciencia de la situación digital en que muchas personas entran o están expuestas cada día para prevenir su desinformación o engaño. Como ya se ha dejado entrever en el texto, también presentar la información en una página permite que el aprendizaje sea más visual, más dinámico e incluso más sencillo puesto que con ella se pueden ofrecer ejemplos, comparativas, imágenes reales e imágenes generadas y pequeños ejercicios que permitan entrenar la observación en el usuario. Otro importante beneficio viene dado por la extensión del contenido: una página web se puede compartir fácilmente, se puede llegar así a escuelas, comunidades, campañas informativas, redes sociales... En definitiva, la página asegura una extensión del proyecto puesto que sería fácil poder impactar en muchos más espacios. Asimismo, permitiría que la información con el tiempo pueda ir actualizándose en función de nuevas tecnologías que irán saliendo y nuevos sistemas de fabricación artificial. Finalmente, y no por ello menos importante, una página web puede otorgar la seriedad y credibilidad del mismo, convirtiéndose en un referente para talleres, exposiciones. También puede llegar a servir como herramienta práctica o incluso, llegar a recoger un checklist rápido, enlaces a detectores de IA o un espacio para que las personas compartan sus dudas, ejemplos, casos reales.</p>
+        </div>
+
+        <div class="card" id="tips">
+          <h2>Tips para identificar contenido generado por IA</h2>
+          <table style="width:100%;border-collapse:collapse;font-size:0.95rem;color:var(--muted)">
+            <tr><th style="text-align:left;padding:8px 6px">Señal</th><th style="text-align:left;padding:8px 6px">Explicación</th></tr>
+            <tr><td style="padding:6px">Revisa la cuenta</td><td style="padding:6px">Fíjate si la cuenta es real: que tenga publicaciones antiguas, comentarios auténticos y actividad natural. Las cuentas nuevas o que parecen “vacías” suelen ser poco confiables.</td></tr>
+            <tr><td style="padding:6px">Observa detalles en la imagen o video</td><td style="padding:6px">La IA aún falla en cosas pequeñas: manos con dedos extra, ojos desalineados, sombras que no coinciden o texto borroso. Si algo se ve raro aunque sea poco, puede ser artificial.</td></tr>
+            <tr><td style="padding:6px">Escucha el audio y la voz</td><td style="padding:6px">Las voces generadas por IA suenan muy perfectas o robóticas, sin respiración ni variaciones naturales. Si el audio no coincide con las expresiones o el movimiento de labios, sospecha.</td></tr>
+            <tr><td style="padding:6px">Verifica el contexto</td><td style="padding:6px">Antes de creerlo, busca si otros medios o fuentes confiables mencionan lo mismo. Muchas publicaciones usan contenido real pero fuera de fecha o lugar para engañar.</td></tr>
+            <tr><td style="padding:6px">Desconfía de lo demasiado impactante</td><td style="padding:6px">Si la publicación intenta asustar, sorprender o enojar para que la compartas rápido, detente. El contenido emocional extremo es una técnica común de manipulación.</td></tr>
+            </table>
+        </div>
+
+        <div class="card" id="guia">
+          <h2>Guía paso a paso</h2>
+          <table style="width:100%;border-collapse:collapse;font-size:0.95rem;color:var(--muted)">
+            <tr><th style="text-align:left;padding:8px 6px">Paso</th><th style="text-align:left;padding:8px 6px">Explicación</th></tr>
+            <tr><td style="padding:6px">1. Pregúntate si tiene sentido</td><td style="padding:6px">Antes de cualquier análisis técnico, piensa: ¿La situación es lógica o posible? Si parece demasiado perfecto, exagerado o imposible, merece verificación.</td></tr>
+            <tr><td style="padding:6px">2. Verifica la cuenta</td><td style="padding:6px">Revisa si la cuenta es verificada, si tiene publicaciones antiguas, comentarios reales y actividad constante. Las cuentas nuevas con seguidores sospechosos son una alerta.</td></tr>
+            <tr><td style="padding:6px">3. Busca advertencias o etiquetas de IA</td><td style="padding:6px">Algunos creadores y apps incluyen etiquetas como "AI-generated", "using Midjourney" o "#IA". Si aparece, ya sabes que no es contenido real.</td></tr>
+            <tr><td style="padding:6px">4. Confirma la fecha y el contexto</td><td style="padding:6px">Muchas imágenes reales se reutilizan para contar historias falsas. Busca si el mismo contenido ya circuló antes con otra explicación.</td></tr>
+            <tr><td style="padding:6px">5. Revisa rasgos humanos (sobre todo manos, ojos y dientes)</td><td style="padding:6px">La IA aún falla en detalles corporales. Dedos extra, dientes deformes, ojos desalineados, orejas mal formadas o piel demasiado perfecta son señales de generación artificial.</td></tr>
+            <tr><td style="padding:6px">6. Observa textos dentro de la imagen o video</td><td style="padding:6px">La IA tiene problemas al crear texto en señales, carteles o ropa. Si las letras están chuecas, incompletas o parecen inventadas, es probable que sea IA.</td></tr>
+            <tr><td style="padding:6px">7. Analiza sombras y reflejos</td><td style="padding:6px">La iluminación debe ser coherente. Si las sombras no coinciden con la dirección de la luz o los reflejos son extraños, hay manipulación o generación.</td></tr>
+            <tr><td style="padding:6px">8. Escucha si el audio suena natural</td><td style="padding:6px">Las voces generadas por IA suelen ser planas, sin pausas reales ni respiración. Si suena demasiado “limpia”, robótica o sin ruido ambiente, puede ser sintética.</td></tr>
+            <tr><td style="padding:6px">9. Contrasta la información con fuentes confiables</td><td style="padding:6px">Busca si medios reconocidos, periodistas o verificadores hablan del mismo hecho. Si nadie más lo menciona, la publicación puede ser falsa o manipulada.</td></tr>
+            <tr><td style="padding:6px">10. Haz una búsqueda inversa de la imagen o video</td><td style="padding:6px">Toma captura y búscala online. Si aparece en otro contexto, otra fecha o con otra historia, la publicación actual puede ser falsa.</td></tr>
+            <tr><td style="padding:6px">11. Usa detectores de IA cuando haya duda</td><td style="padding:6px">Existen herramientas que analizan imágenes, texto o audio para detectar si fueron generados por IA. No confíes solo en una: compara resultados.</td></tr>
+            <tr><td style="padding:6px">12. Revisa ortografía y redacción del texto o caption</td><td style="padding:6px">Textos hechos por IA pueden sonar raros: muy formales, repetitivos o sin emoción. Palabras fuera de contexto también son una pista.</td></tr>
+            <tr><td style="padding:6px">13. Observa los comentarios y la interacción de la cuenta</td><td style="padding:6px">Si los comentarios parecen bots (“Wow!”, “Amazing!”, emojis repetidos) o la cuenta no responde nunca, puede ser contenido automatizado.</td></tr>
+            <tr><td style="padding:6px">14. Analiza metadatos si tienes acceso al archivo original</td><td style="padding:6px">Los metadatos revelan si una imagen proviene de cámara real o software. Si están borrados o dicen nombres de programas de IA, eso es señal de generación.</td></tr>
+            <tr><td style="padding:6px">15. Desconfía de lo sensacionalista o emocional</td><td style="padding:6px">Si la publicación provoca shock, miedo, enojo o emoción intensa y además pide compartir rápido, probablemente busca manipularte. Verifica antes de difundir.</td></tr>
+          </table>
+        </div>
+
+        <div class="card" id="quiz">
+          <h2>Prueba interactiva: ¿Real o IA?</h2>
+          <p class="small">Haz la prueba (5 videos). Revisa tus respuestas al final y vuelve a intentar si quieres.</p>
+          <div id="quiz-container"></div>
+
+          <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+            <button id="startBtn" class="btn">Iniciar prueba</button>
+            <button id="resetBtn" class="btn" style="opacity:0.85">Reiniciar</button>
+          </div>
+
+          <div id="quiz-result" style="margin-top:12px;display:none" class="small"></div>
+        </div>
+
+        <div class="card" id="conclusion" style="margin-top:20px;">
+          <h2>Conclusión</h2>
+          <p>En la actualidad, la inteligencia artificial es capaz de generar imágenes, vídeos y fragmentos de audio con un nivel de realismo tan elevado que muchas veces no somos capaces de reconocer aquellos sintéticos que lo parecen. Por ello, debe ir unido el desarrollo de herramientas y habilidades que nos permitan realizar un análisis crítico de lo que vemos en aplicaciones como por ejemplo Instagram, TikTok, etc. La guía que se propone, además de ofrecer unos pasos concretos para que lleguemos a encontrar pistas de contenido sintético, da lugar al desarrollo del pensamiento crítico, la verificación y la necesidad o no de su difusión. El hecho de crear una página web hace centralizar todo el conocimiento e incrementar su accesibilidad para el resto, así como para ir actualizándola cuando la tecnología avance. Todo esto ayudará a reducir la desinformación, a restar el impacto retórico y a promover el uso responsable de los medios. En resumen, se trata de un proyecto que ayuda a hacer en el momento final del proceso a personas que sean un poco más conscientes, que puedan llegar a saber si se están expuestos a un contenido sintético o un contenido que no lo puede ser.</p>
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="smallcard card" id="recursos">
+          <h3>Recursos útiles</h3>
+          <ul class="small">
+            <li><a href="https://factual.afp.com" target="_blank">AFP Factual</a></li>
+            <li><a href="https://colombiacheck.com" target="_blank">Colombiacheck</a></li>
+            <li><a href="https://www.bbc.com/news" target="_blank">BBC Verify</a></li>
+            <li><a href="https://gptzero.me/" target="_blank">Detector GPTZero</a></li>
+          </ul>
+        </div>
+      </aside>
+    </main>
+
+    <footer><p>Proyecto 11°1 - Samuel Zapata - Jeronimo Martinez - Simon Gonzalez - Mariangel Cano</p></footer>
+  </div>
+
+  <script>
+    // ---------- CONFIG: reemplaza rutas de video si deseas ----------
+    const QUESTIONS = [
+      {id:1, title:'Video 1', video:'videos/video1.mp4', answer:'ia', explain:'Movimiento facial ligeramente artificial.'},
+      {id:2, title:'Video 2', video:'videos/video2.mp4', answer:'real', explain:'Fuente verificable en medios oficiales.'},
+      {id:3, title:'Video 3', video:'videos/video3.mp4', answer:'ia', explain:'Inconsistencias en la iluminación.'},
+      {id:4, title:'Video 4', video:'videos/video4.mp4', answer:'real', explain:'Contexto grabado públicamente.'},
+      {id:5, title:'Video 5', video:'videos/video5.mp4', answer:'real', explain:'Sombras y reflejos no coherentes.'}
+    ];
+
+    // ---------- Estado ----------
+    let userAnswers = {};
+    const container = document.getElementById('quiz-container');
+    const startBtn = document.getElementById('startBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const resultBox = document.getElementById('quiz-result');
+
+    // Renderiza una pregunta (video)
+    function renderQuestion(index){
+      const q = QUESTIONS[index];
+      container.innerHTML = `
+        <div class="card" role="region" aria-label="Pregunta ${index+1}">
+          <h3 class="quiz-q">${index+1}. ${q.title}</h3>
+          ${q.video ? `<video src="${q.video}" controls preload="metadata" playsinline></video>` : `<img src="${q.img}" alt="${q.title}" style="width:100%;border-radius:8px;margin-bottom:10px">`}
+          <div class="choices" style="margin-top:12px">
+            <button data-choice="real">Real</button>
+            <button data-choice="ia">Generado por IA</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;gap:10px;margin-top:12px">
+            <button id="prev" class="btn" ${index===0? 'disabled': ''}>Anterior</button>
+            <div style="display:flex;gap:8px">
+              <div class="small" style="align-self:center">Pregunta ${index+1} / ${QUESTIONS.length}</div>
+              <button id="next" class="btn">${index===QUESTIONS.length-1? 'Enviar' : 'Siguiente'}</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // elecciones
+      container.querySelectorAll('.choices button').forEach(b=>{
+        b.addEventListener('click', ()=>{
+          userAnswers[q.id] = b.dataset.choice;
+          // feedback visual inmediato: opacidad y sombra
+          container.querySelectorAll('.choices button').forEach(x=>{
+            x.style.opacity = 0.6;
+            x.style.boxShadow = 'none';
+          });
+          b.style.opacity = 1;
+          b.style.boxShadow = '0 6px 18px rgba(0,0,0,0.35)';
+        });
+      });
+
+      // prev/next
+      const prev = document.getElementById('prev');
+      const next = document.getElementById('next');
+      prev && prev.addEventListener('click', ()=>{ if(index>0) renderQuestion(index-1); });
+      next && next.addEventListener('click', ()=>{ if(index<QUESTIONS.length-1) renderQuestion(index+1); else showResults(); });
+
+      // restaura selección previa si existiera
+      if(userAnswers[q.id]){
+        const sel = container.querySelector(`[data-choice="${userAnswers[q.id]}"]`);
+        if(sel){ sel.style.opacity = 1; sel.style.boxShadow='0 6px 18px rgba(0,0,0,0.35)'; }
+      }
+
+      // ajustar scroll suave al iniciar una pregunta
+      container.scrollIntoView({behavior:'smooth'});
+    }
+
+    // Muestra resultados con resaltado y animación
+    function showResults(){
+      let correct=0;
+      let details = '';
+
+      for(const q of QUESTIONS){
+        const ua = userAnswers[q.id] || 'no-answer';
+        const ok = (ua===q.answer);
+        if(ok) correct++;
+        details += `
+          <div class="result-item ${ok ? 'correct' : 'wrong'}" style="margin-bottom:8px;padding:10px;border-radius:10px;transition:all .35s ease">
+            <strong>${q.title} — Tu respuesta: ${ua}</strong>
+            <div class="small">Respuesta correcta: <strong>${q.answer}</strong>. ${q.explain}</div>
+          </div>
+        `;
+      }
+
+      const score = Math.round((correct/QUESTIONS.length)*100);
+
+      resultBox.style.display = 'block';
+      resultBox.innerHTML = `
+        <div style="padding:14px;border-radius:12px;background:rgba(255,255,255,0.02);margin-top:12px;">
+          <h3>Resultados: ${score}% (${correct}/${QUESTIONS.length})</h3>
+          <p class="small">Observa las diferencias visuales y vuelve a intentarlo para mejorar.</p>
+          <button id="retryBtn" class="btn" style="margin:8px 0 10px 0;display:inline-block">Volver a intentar</button>
+          <hr style="opacity:0.08;margin:14px 0">
+          ${details}
+        </div>
+      `;
+
+      // animación por filas
+      const items = resultBox.querySelectorAll('.result-item');
+      items.forEach((item, i)=>{
+        item.style.opacity = 0;
+        item.style.transform = 'translateY(8px)';
+        setTimeout(()=>{
+          item.style.opacity = 1;
+          item.style.transform = 'translateY(0)';
+        }, 140 * i);
+      });
+
+      // retry button
+      const retry = document.getElementById('retryBtn');
+      retry && retry.addEventListener('click', ()=>{
+        userAnswers = {};
+        resultBox.style.display = 'none';
+        renderQuestion(0);
+        window.scrollTo({ top: document.getElementById('quiz').offsetTop, behavior: 'smooth' });
+      });
+
+      resultBox.scrollIntoView({behavior:'smooth'});
+    }
+
+    // handlers start/reset
+    startBtn.addEventListener('click', ()=>{ userAnswers={}; renderQuestion(0); resultBox.style.display='none'; });
+    resetBtn.addEventListener('click', ()=>{ userAnswers={}; container.innerHTML=''; resultBox.style.display='none'; });
+
+    // accessibility: allow keyboard selection (optional)
+    document.addEventListener('keydown', (e)=>{
+      // If quiz visible and keys 1/2 pressed, choose option
+      if(container && container.children.length){
+        const choices = container.querySelectorAll('.choices button');
+        if(choices && choices.length){
+          if(e.key === '1') choices[0].click();
+          if(e.key === '2') choices[1].click();
+          if(e.key === 'ArrowRight'){ const next = container.querySelector('#next'); next && next.click(); }
+          if(e.key === 'ArrowLeft'){ const prev = container.querySelector('#prev'); prev && prev.click(); }
+        }
+      }
+    });
+  </script>
+</body>
+</html>
